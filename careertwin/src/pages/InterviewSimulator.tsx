@@ -137,20 +137,41 @@ export function InterviewSimulator() {
           className="w-full lg:w-2/3 bg-zinc-900/50 border border-white/10 rounded-3xl overflow-hidden relative backdrop-blur-md flex flex-col"
         >
           {!sessionActive ? (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm">
-              <div className="w-24 h-24 rounded-full bg-[#0055FF]/20 flex items-center justify-center text-[#0055FF] mb-6">
-                <Video size={40} />
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md p-6 overflow-y-auto">
+              <div className="w-16 h-16 shrink-0 rounded-full bg-[#0055FF]/20 flex items-center justify-center text-[#0055FF] mb-4 mt-8">
+                <Video size={32} />
               </div>
-              <h2 className="text-3xl font-display font-bold mb-4">
+              <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-center">
                 AI Interview Simulator
               </h2>
-              <p className="text-white/50 text-center max-w-md mb-8">
-                Practice behavioral and technical questions with a real-time AI
-                avatar. Get instant feedback on your tone, pacing, and content.
-              </p>
+
+              <div className="w-full max-w-md flex flex-col gap-4 mb-6 text-left bg-zinc-900/80 p-6 rounded-2xl border border-white/10">
+                <div>
+                  <label className="block text-sm font-medium text-white/70 mb-2">Upload Resume</label>
+                  <input type="file" accept=".pdf,.doc,.docx" className="w-full text-sm text-white/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-white/10 file:text-white hover:file:bg-white/20 transition-colors cursor-pointer" />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-white/70 mb-2">Target Job Description</label>
+                  <textarea
+                    rows={3}
+                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#0055FF] transition-colors resize-none"
+                    placeholder="Paste job description to tailor the interview..."
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-white/70 mb-2">Interview Type</label>
+                  <select className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#0055FF] transition-colors appearance-none">
+                    <option value="hr">HR / Behavioral</option>
+                    <option value="technical">Technical</option>
+                  </select>
+                </div>
+              </div>
+
               <button
                 onClick={handleStart}
-                className="px-8 py-4 rounded-full bg-white text-black font-medium hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.2)]"
+                className="px-8 py-4 rounded-full bg-[#0055FF] hover:bg-[#0044CC] text-white font-medium hover:scale-105 transition-transform shadow-[0_0_20px_rgba(0,85,255,0.3)] w-full max-w-md mb-8 shrink-0"
               >
                 Start Session
               </button>
@@ -240,11 +261,10 @@ export function InterviewSimulator() {
                   {msg.role === "user" ? "You" : "AI Interviewer"}
                 </div>
                 <div
-                  className={`px-4 py-3 rounded-2xl max-w-[85%] text-sm leading-relaxed ${
-                    msg.role === "user"
+                  className={`px-4 py-3 rounded-2xl max-w-[85%] text-sm leading-relaxed ${msg.role === "user"
                       ? "bg-[#0055FF] text-white rounded-tr-sm"
                       : "bg-zinc-800 text-white/90 border border-white/5 rounded-tl-sm"
-                  }`}
+                    }`}
                 >
                   {msg.text}
                 </div>

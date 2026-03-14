@@ -55,4 +55,4 @@ def generate_resume(data, projects, project_bullets):
         stderr=subprocess.DEVNULL
     )
 
-    return f"resumes/{filename}.pdf"
+    return f"{filename}.pdf"

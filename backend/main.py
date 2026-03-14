@@ -10,8 +10,19 @@ from backend.ats_analyzer import extract_resume_skills, calculate_final_ats
 from backend.skill_gap import find_skill_gaps
 from backend.ai_recommendations import generate_resume_recommendations
 import os
-app = FastAPI()
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
+
+app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.mount("/resumes", StaticFiles(directory="resumes"), name="resumes")
 @app.get("/")
 def home():
     return {"message": "Resume Builder Backend Running"}
@@ -38,11 +49,11 @@ def generate_resume_api(data: ResumeRequest):
 
     pdf_file = generate_resume(data, top_projects, project_bullets)
 
-    resume_text = extract_text_from_pdf(pdf_file)
+    resume_text = extract_text_from_pdf(f"resumes/{pdf_file}")
 
     resume_skills = extract_resume_skills(resume_text)
 
-    resume_text = extract_text_from_pdf(pdf_file)
+    
 
     resume_skills = extract_resume_skills(resume_text)
 
@@ -62,7 +73,7 @@ def generate_resume_api(data: ResumeRequest):
     )
 
     return {
-        "resume_file": pdf_file,
+        "resume_file": f"http://127.0.0.1:8000/resumes/{pdf_file}",
         "ats_score": ats_score,
         "resume_skills": resume_skills,
         "missing_skills": missing_skills,
