@@ -1,0 +1,5 @@
+{
+  "name": "CareerTwin",
+  "description": "Your AI Mirror for Career Preparation. A hackathon-level platform for online assessments, resume building, and AI interview simulation.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

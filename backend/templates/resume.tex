@@ -1,0 +1,65 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+
+\titleformat{\section}
+{\scshape\raggedright\large\bfseries}
+{}{0em}{}[\titlerule]
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape {{ name }}} \\ \vspace{2pt}
+    \small 
+    \href{mailto:EMAIL}{\raisebox{-0.2\height}\faEnvelope\ \underline{EMAIL}} ~ $|$ ~
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+
+\begin{itemize}[leftmargin=0in,label={}]
+\item
+{{ education }}
+\end{itemize}
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+
+\begin{itemize}[leftmargin=0in,label={}]
+
+{% for project in projects %}
+
+\item
+\textbf{{ project.name }} \\
+
+
+\begin{itemize}
+{% for bullet in project.bullets %}
+\item {{ bullet }}
+{% endfor %}
+\end{itemize}
+
+{% endfor %}
+
+\end{itemize}
+
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+
+\begin{itemize}
+
+{% for a in achievements %}
+\item {{ a }}
+{% endfor %}
+
+\end{itemize}
+
+\end{document}
